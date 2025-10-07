@@ -23,11 +23,13 @@ prompts_config = load_yaml_config("../config/prompts.yaml")
 
 # --- LLM and Tool Initialization ---
 
-# Set up the default LLM. LiteLLM will route requests based on model names.
-# For example, "gpt-4-turbo" will use OpenAI, "claude-3-opus-20240229" will use Anthropic.
-# Ensure the corresponding API keys are in your .env file.
+# Set up the LLM, configured to use OpenRouter.ai.
+# Your .env file must have OPENROUTER_API_KEY set.
+# The `base_url` points to the OpenAI-compatible endpoint for OpenRouter.
 default_llm = ChatOpenAI(
-    model=os.getenv("MODEL_NAME", "gpt-4-turbo"),
+    model=os.getenv("MODEL_NAME", "google/gemini-flash-1.5"),
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY"),
 )
 
 # Initialize all tools for the crew

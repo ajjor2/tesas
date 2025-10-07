@@ -31,21 +31,21 @@ cd ai-symphony
 
 ### 2. Configure Environment Variables
 
-Copy the example environment file and add your API key.
+Copy the example environment file and add your OpenRouter API key. You can get a free key from [OpenRouter.ai](https://openrouter.ai/).
 
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env` to add your key:
+Edit the new `.env` file to add your key:
 
 ```
 # .env
-# Choose your provider and add the corresponding API key
-# Example for Groq:
-GROQ_API_KEY="your-groq-api-key"
-# ANTHROPIC_API_KEY="your-anthropic-api-key"
-# OPENAI_API_KEY="your-openai-api-key"
+# Your API key for OpenRouter
+OPENROUTER_API_KEY="your-openrouter-api-key"
+
+# You can optionally specify a model to use from the OpenRouter list
+# MODEL_NAME="google/gemini-flash-1.5"
 ```
 
 ### 3. Build and Run the System
