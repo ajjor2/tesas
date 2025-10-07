@@ -29,6 +29,7 @@ dependencies = [
     "python-dotenv~=1.1.1",
     "PyGithub~=2.8.1",
     "pytest~=8.3.0",
+    "openrouter-client~=0.2.0",
 ]
 
 [project.optional-dependencies]

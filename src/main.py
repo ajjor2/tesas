@@ -23,13 +23,13 @@ prompts_config = load_yaml_config("../config/prompts.yaml")
 
 # --- LLM and Tool Initialization ---
 
-# Set up the LLM, configured to use OpenRouter.ai.
+# Set up the LLM, configured to use OpenRouter.ai with the 'auto' model.
+# This model automatically routes requests to the best-suited model for the task.
 # Your .env file must have OPENROUTER_API_KEY set.
-# The `base_url` points to the OpenAI-compatible endpoint for OpenRouter.
 default_llm = ChatOpenAI(
-    model=os.getenv("MODEL_NAME", "google/gemini-flash-1.5"),
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY"),
+    model="openrouter/auto",
+    openai_api_base="https://openrouter.ai/api/v1",
+    openai_api_key=os.getenv("OPENROUTER_API_KEY"),
 )
 
 # Initialize all tools for the crew
