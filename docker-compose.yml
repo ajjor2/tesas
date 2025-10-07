@@ -1,0 +1,16 @@
+services:
+  ai-symphony-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-symphony
+    # Mount the source code directory for live-reloading during development
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+    # Load environment variables from the .env file
+    env_file:
+      - .env
+    # Keep the container running and allow for interactive input
+    tty: true
+    stdin_open: true

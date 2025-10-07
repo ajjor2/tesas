@@ -1,0 +1,77 @@
+# -----------------------------------------------------------------------------
+# AI Symphony - Task Definitions
+# -----------------------------------------------------------------------------
+#
+# This file defines the tasks for the AI crew. Each task is linked to an
+# agent and describes what needs to be done.
+#
+# - description: A detailed description of the task. You can use placeholders
+#                like {user_prompt} which will be filled in at runtime.
+# - expected_output: A clear definition of what a successful completion of
+#                    the task looks like. This helps the agent understand its goal.
+#
+
+spec_task:
+  description: >
+    Analyze the following user prompt and create a detailed technical specification.
+    The user's request is: "{user_prompt}".
+
+    If the prompt is ambiguous or lacks detail, you MUST first ask clarifying
+    questions to the user. Once you have enough information, generate a comprehensive
+    specification. The specification should include:
+    1.  A clear, high-level summary of the application's purpose.
+    2.  A list of core features and functionalities.
+    3.  The proposed technology stack (e.g., language, frameworks, libraries).
+    4.  A high-level plan for the file structure.
+    5.  Any potential challenges or edge cases to consider.
+  expected_output: >
+    A markdown document containing the complete technical specification. This document
+    will serve as the single source of truth for the development agent. It must be
+    detailed enough that a developer could implement the project without any further
+    questions.
+
+code_task:
+  description: >
+    Based on the technical specification provided by the Project Manager, write
+    the complete source code for the application.
+    Ensure the code is clean, well-commented, and follows modern best practices.
+    Use the file structure outlined in the specification.
+  expected_output: >
+    The complete source code for the application, written to one or more files
+    as required. You must use the 'write_file' tool to save each file. Announce
+    when all coding is complete.
+
+test_task:
+  description: >
+    Analyze the code and the specification from the previous steps. Create and
+    write comprehensive tests to ensure the application is bug-free and
+    functions as expected. If it's a web application, you MUST create
+    end-to-end tests using Playwright. For other applications, write appropriate
+    unit or integration tests.
+  expected_output: >
+    A set of test files (e.g., `tests/test_app.py`) written to the project using
+    the 'write_file' tool. The tests should cover all critical functionalities
+    and edge cases identified in the specification.
+
+security_task:
+  description: >
+    Perform a security scan of the generated source code using the Bandit tool.
+    Analyze the results and report any vulnerabilities found. The code is located
+    in the current working directory.
+  expected_output: >
+    A security report in markdown format named `security_report.md`. The report
+    must be written using the 'write_file' tool. It should list all identified
+    vulnerabilities, their severity, and recommendations for fixing them. If no
+    vulnerabilities are found, the report should state that clearly.
+
+review_task:
+  description: >
+    Conduct a final, holistic review of the code, tests, and security report.
+    Ensure the project meets all requirements from the specification and adheres
+    to the highest quality standards. You must provide a final approval or, if
+    necessary, a list of required revisions.
+  expected_output: >
+    A final code review summary named `code_review.md`, written using the
+    'write_file' tool. This document should either give a 'green light' for
+    project completion or provide a clear, actionable list of required changes
+    for the development team.

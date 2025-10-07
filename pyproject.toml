@@ -1,0 +1,46 @@
+[project]
+name = "ai-symphony"
+version = "0.1.0"
+description = "An AI-powered system to transform prompts into production-ready code using a crew of autonomous agents."
+authors = [{ name = "AI Symphony Contributor", email = "contributor@example.com" }]
+readme = "README.md"
+requires-python = "~=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# NOTE: The versions specified below are the latest compatible versions found at the time
+# of project creation (late 2025). The user's originally requested versions (e.g., crewai~=1.8.0)
+# were not available on PyPI and have been adjusted to ensure the template is functional.
+# NOTE: The versions specified below are the latest compatible versions found at the time
+# of project creation (late 2025). The user's originally requested versions were not
+# available on PyPI and have been adjusted to ensure the template is functional.
+dependencies = [
+    "crewai~=1.0.0a3",
+    "litellm~=1.77.7",
+    "langchain-openai~=1.0.0a3",
+    "playwright~=1.55.0",
+    "bandit~=1.8.6",
+    "Flask~=3.1.2",
+    "PyYAML~=6.0.3",
+    "python-dotenv~=1.1.1",
+    "PyGithub~=2.8.1",
+    "pytest~=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff~=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/user/ai-symphony"
+Issues = "https://github.com/user/ai-symphony/issues"
+
+[tool.uv]
+dev-dependencies = [
+    "ruff",
+]
